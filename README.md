@@ -4,7 +4,7 @@
 
 Je mets gratuitement DZ IA Studio à la disposition de mes collègues enseignants algériens, avec un objectif pédagogique et sans démarche commerciale.
 
-### [Télécharger DZ IA Studio 9.10.8-117.1 (bêta Linux)](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-117.1)
+### [Télécharger DZ IA Studio 9.10.8-119.1 (bêta Linux)](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-119.1)
 
 ## Installation selon votre distribution
 
@@ -22,14 +22,14 @@ Je mets gratuitement DZ IA Studio à la disposition de mes collègues enseignant
 
 ### 1. Télécharger et vérifier le bon fichier
 
-Sur la [page officielle de la préversion](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-117.1), téléchargez **SHA256SUMS.txt** et le fichier correspondant à votre système dans le même dossier. Les exemples ci-dessous supposent que vous avez ouvert un terminal dans ce dossier. On peut également télécharger avec `curl -fL -O` suivi de l'URL exacte de l'asset dans GitHub.
+Sur la [page officielle de la préversion](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-119.1), téléchargez **SHA256SUMS.txt** et le fichier correspondant à votre système dans le même dossier. Les exemples ci-dessous supposent que vous avez ouvert un terminal dans ce dossier. On peut également télécharger avec `curl -fL -O` suivi de l'URL exacte de l'asset dans GitHub.
 
 Les SHA-256 vérifient l'intégrité du téléchargement, pas une signature indépendante de l'auteur. Les paquets ne sont pas signés par une distribution. Ne désactivez pas le contrôle des signatures de votre gestionnaire de paquets ; n'installez pas si vous ne faites pas confiance à l'origine.
 
 ### 2. Fedora 45 (RPM)
 
 ```bash
-f=dz-ia-studio-9.10.8-117.1.fc45.noarch.rpm
+f=dz-ia-studio-9.10.8-119.1.fc45.noarch.rpm
 grep -F "  $f" SHA256SUMS.txt | sha256sum -c - && sudo dnf install "./$f"
 ```
 
@@ -38,7 +38,7 @@ Lancez ensuite `dz-ia-studio` ou l'application dans le menu. Les dépendances du
 ### 3. Debian, Ubuntu, Linux Mint, Zorin OS, Pop!_OS (DEB)
 
 ```bash
-f=dz-ia-studio_9.10.8-117.1_all.deb
+f=dz-ia-studio_9.10.8-119.1_all.deb
 grep -F "  $f" SHA256SUMS.txt | sha256sum -c - && sudo apt install "./$f"
 ```
 
@@ -77,7 +77,7 @@ Le RPM Fedora n'est pas garanti compatible avec ces distributions. Utilisez la p
 Pour les distributions citées ci-dessus, ou une autre distribution Linux compatible équipée de Python ≥ 3.10, Bash, curl, tar, gzip, coreutils, d'un navigateur ou de GTK/WebKitGTK et des outils nécessaires aux ateliers :
 
 ```bash
-f=dz_ia_studio_9_10_8_117_1_linux_universal.sh
+f=dz_ia_studio_9_10_8_119_1_linux_universal.sh
 grep -F "  $f" SHA256SUMS.txt | sha256sum -c - && bash "$f" --check && bash "$f" --user --no-launch
 ```
 
@@ -93,6 +93,13 @@ Sources techniques : [gestionnaire Pacman](https://wiki.archlinux.org/title/Pacm
 
 **Bêta Linux :** vérifiez toujours les résultats de l'IA. Les services Cloud peuvent nécessiter un compte et être payants.
 
+## Nouveautés 119.1 : atelier 03
+
+- Stylo libre, composition de motifs hors ligne, dessin vectoriel assisté par IA et traçage d'une image de référence.
+- 177 pictogrammes, tableaux et leçons animées ; transitions et protection des exports renforcées.
+- Les modèles de texte produisent des schémas stylisés, pas des portraits photoréalistes garantis. Les modèles d’image lourds peuvent être très lents en local sur un ordinateur sans GPU adapté. Les fournisseurs Cloud, leurs quotas et clés d’accès peuvent changer.
+- Recettes ciblées 119 : stylo, sauvegarde/réouverture, tableaux, formes, 3 formats de page et exports PNG/PDF/MP4 testés dans les éditions Perso et Public. Deux essais réels Qwen local pour dessins schématiques. Pas de validation Cloud réelle ni garantie de portrait détaillé.
+
 ## Une application pour préparer et créer
 - Chat IA local et Cloud, rédaction et relecture.
 - Traitement de texte, tableur, présentations et fiches pédagogiques.
@@ -102,7 +109,7 @@ Sources techniques : [gestionnaire Pacman](https://wiki.archlinux.org/title/Pacm
 Les contenus générés par IA doivent être vérifiés par l'enseignant. Ne partagez pas de données personnelles d'élèves sans autorisations.
 
 ## Conditions et licences
-L'édition est gratuite : la revente des éléments originaux d'Abba Tou n'est pas autorisée sans accord écrit. Voir [LICENSE](LICENSE). Les composants tiers conservent leurs licences. L'archive **SOURCES-TIERCES-117.1.zip** contient les sources et notices GPL/Apache correspondantes et est disponible dans la préversion. Ce dépôt officiel est réservé à la diffusion ; il ne contient pas le dépôt privé de développement. Les installateurs Python contiennent du code consultable.
+L'édition est gratuite : la revente des éléments originaux d'Abba Tou n'est pas autorisée sans accord écrit. Voir [LICENSE](LICENSE). Les composants tiers conservent leurs licences. L'archive **SOURCES-TIERCES-119.1.zip** contient les sources et notices GPL/Apache correspondantes et est disponible dans la préversion. Ce dépôt officiel est réservé à la diffusion ; il ne contient pas le dépôt privé de développement. Les installateurs Python contiennent du code consultable.
 
 Pour améliorer l'application, je vous invite à signaler vos difficultés et suggestions dans les Issues, sans publier des informations sensibles. En cas de vulnérabilité, utilisez le signalement privé dans l'onglet Security lorsqu'il est disponible.
 
