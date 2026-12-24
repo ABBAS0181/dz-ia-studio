@@ -4,15 +4,94 @@
 
 Je mets gratuitement DZ IA Studio à la disposition de mes collègues enseignants algériens, avec un objectif pédagogique et sans démarche commerciale.
 
-### [Télécharger DZ IA Studio 9.10.8-113.1 (bêta Linux)](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-113.1)
+### [Télécharger DZ IA Studio 9.10.8-117.1 (bêta Linux)](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-117.1)
 
-| Votre système | Fichier |
-|---|---|
-| Fedora 45 | RPM |
-| Debian/Ubuntu compatible | DEB |
-| Autres systèmes Linux compatibles | script Linux universel |
+## Installation selon votre distribution
 
-Consultez les notes de la préversion avant d'installer et vérifiez les empreintes SHA-256. L'édition est en bêta, les paquets sont non signés par une distribution et Windows n'est pas encore validé. Les modèles IA doivent être choisis et configurés selon le matériel ; les services Cloud peuvent nécessiter un compte et être payants.
+**Choisissez une seule méthode.** Pour éviter les doublons, n’installez pas le script universel par-dessus un RPM ou un DEB ; sauvegardez vos documents et fermez l’application avant toute mise à jour.
+
+| Distribution | Méthode recommandée | Validation |
+|---|---|---|
+| Fedora 45 (KDE ou GNOME) | RPM | Recettes Linux Fedora réelles |
+| Ubuntu, Debian, Linux Mint, Zorin OS, Pop!_OS et autres dérivées Debian | DEB | Paquet contrôlé ; installation complète par distribution à confirmer |
+| Arch Linux, Manjaro, EndeavourOS | Script universel | Expérimental, dépendances à vérifier |
+| openSUSE Tumbleweed ou Leap | Script universel | Expérimental |
+| Rocky Linux, AlmaLinux, RHEL, CentOS Stream, autres dérivées RPM | Script universel | Expérimental ; Python ≥ 3.10 nécessaire |
+| Autres Linux (Void, Gentoo, Alpine, etc.) | Script universel si les prérequis sont présents | Non validé |
+| NixOS, distributions immuables (Silverblue, Kinoite, etc.), ARM et Windows | Pas de procédure d'installation complète validée | Ne pas supposer une compatibilité |
+
+### 1. Télécharger et vérifier le bon fichier
+
+Sur la [page officielle de la préversion](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-117.1), téléchargez **SHA256SUMS.txt** et le fichier correspondant à votre système dans le même dossier. Les exemples ci-dessous supposent que vous avez ouvert un terminal dans ce dossier. On peut également télécharger avec `curl -fL -O` suivi de l'URL exacte de l'asset dans GitHub.
+
+Les SHA-256 vérifient l'intégrité du téléchargement, pas une signature indépendante de l'auteur. Les paquets ne sont pas signés par une distribution. Ne désactivez pas le contrôle des signatures de votre gestionnaire de paquets ; n'installez pas si vous ne faites pas confiance à l'origine.
+
+### 2. Fedora 45 (RPM)
+
+```bash
+f=dz-ia-studio-9.10.8-117.1.fc45.noarch.rpm
+grep -F "  $f" SHA256SUMS.txt | sha256sum -c - && sudo dnf install "./$f"
+```
+
+Lancez ensuite `dz-ia-studio` ou l'application dans le menu. Les dépendances du paquet sont résolues par DNF. En cas de signature/métadonnées non acceptées, ne contournez pas la protection : utilisez la méthode universelle pour votre compte uniquement après vérification de l'origine.
+
+### 3. Debian, Ubuntu, Linux Mint, Zorin OS, Pop!_OS (DEB)
+
+```bash
+f=dz-ia-studio_9.10.8-117.1_all.deb
+grep -F "  $f" SHA256SUMS.txt | sha256sum -c - && sudo apt install "./$f"
+```
+
+Le DEB requiert Python ≥ 3.10 et les dépendances indiquées. Si APT les refuse, n'utilisez pas d'option de forçage ; consultez la méthode universelle ou signalez votre distribution/version.
+
+### 4. Arch Linux, Manjaro, EndeavourOS
+
+Sur une installation à jour, les paquets suivants fournissent les prérequis principaux de la fenêtre native. Consultez les avertissements de votre distribution avant la mise à jour complète.
+
+```bash
+sudo pacman -Syu --needed python python-gobject gtk4 webkitgtk-6.0 curl ffmpeg hunspell
+```
+
+Puis exécutez la procédure universelle ci-dessous. Pour les dérivées, vérifiez la disponibilité de ces mêmes noms dans leurs dépôts officiels.
+
+### 5. openSUSE Tumbleweed / Leap
+
+```bash
+sudo zypper install python3 curl bash coreutils tar gzip hunspell
+python3 --version
+```
+
+Python doit être au moins en version 3.10. GTK/WebKitGTK, les bindings Python GObject et les codecs multimédias doivent être disponibles selon votre édition ; utilisez les dépôts officiels et le [guide Zypper](https://documentation.suse.com/smart/systems-management/html/reference-zypper-install/index.html). Puis procédez avec l'installateur universel. Ne prenez pas le RPM Fedora pour openSUSE.
+
+### 6. Rocky Linux, AlmaLinux, RHEL, CentOS Stream
+
+```bash
+sudo dnf install curl bash coreutils tar gzip hunspell
+python3 --version
+```
+
+Le RPM Fedora n'est pas garanti compatible avec ces distributions. Utilisez la procédure universelle **seulement** si Python ≥ 3.10 est disponible comme `python3`, les dépendances sont installées et vous avez une session graphique. Ne remplacez pas le Python système pour satisfaire un prérequis ; si celui-ci manque, arrêtez l'installation.
+
+### 7. Installateur universel (sans sudo, pour votre compte)
+
+Pour les distributions citées ci-dessus, ou une autre distribution Linux compatible équipée de Python ≥ 3.10, Bash, curl, tar, gzip, coreutils, d'un navigateur ou de GTK/WebKitGTK et des outils nécessaires aux ateliers :
+
+```bash
+f=dz_ia_studio_9_10_8_117_1_linux_universal.sh
+grep -F "  $f" SHA256SUMS.txt | sha256sum -c - && bash "$f" --check && bash "$f" --user --no-launch
+```
+
+Puis :
+
+```bash
+"$HOME/.local/bin/dz-ia-studio"
+```
+
+Pas besoin de `sudo` pour cette méthode. Les paquets d'interface, de correction et de multimédia restent à installer depuis les dépôts de votre distribution si absents. Ne lancez pas le script sur une distribution non validée sans avoir contrôlé les prérequis. L'intégration système, la capture, les codecs et l'inférence locale peuvent différer ; aucun modèle IA génératif n'est fourni dans l'édition Enseignants. Windows, macOS, Snap, AppImage et Flatpak ne disposent pas d'installateurs validés pour cette préversion.
+
+Sources techniques : [gestionnaire Pacman](https://wiki.archlinux.org/title/Pacman), [WebKitGTK Arch](https://archlinux.org/packages/extra/x86_64/webkitgtk-6.0/), [Python GObject Arch](https://archlinux.org/packages/extra/x86_64/python-gobject/), [installation Zypper](https://documentation.suse.com/smart/systems-management/html/reference-zypper-install/index.html), [précautions Ubuntu sur les DEB externes](https://documentation.ubuntu.com/security/common-mistakes/deb-download-untrusted/).
+
+**Bêta Linux :** vérifiez toujours les résultats de l'IA. Les services Cloud peuvent nécessiter un compte et être payants.
 
 ## Une application pour préparer et créer
 - Chat IA local et Cloud, rédaction et relecture.
@@ -23,7 +102,7 @@ Consultez les notes de la préversion avant d'installer et vérifiez les emprein
 Les contenus générés par IA doivent être vérifiés par l'enseignant. Ne partagez pas de données personnelles d'élèves sans autorisations.
 
 ## Conditions et licences
-L'édition est gratuite : la revente des éléments originaux d'Abba Tou n'est pas autorisée sans accord écrit. Voir [LICENSE](LICENSE). Les composants tiers conservent leurs licences. L'archive **SOURCES-TIERCES-113.1.zip** contient les sources et notices GPL/Apache correspondantes et est disponible dans la préversion. Ce dépôt officiel est réservé à la diffusion ; il ne contient pas le dépôt privé de développement. Les installateurs Python contiennent du code consultable.
+L'édition est gratuite : la revente des éléments originaux d'Abba Tou n'est pas autorisée sans accord écrit. Voir [LICENSE](LICENSE). Les composants tiers conservent leurs licences. L'archive **SOURCES-TIERCES-117.1.zip** contient les sources et notices GPL/Apache correspondantes et est disponible dans la préversion. Ce dépôt officiel est réservé à la diffusion ; il ne contient pas le dépôt privé de développement. Les installateurs Python contiennent du code consultable.
 
 Pour améliorer l'application, je vous invite à signaler vos difficultés et suggestions dans les Issues, sans publier des informations sensibles. En cas de vulnérabilité, utilisez le signalement privé dans l'onglet Security lorsqu'il est disponible.
 
