@@ -1,0 +1,11 @@
+DZ IA Studio 9.10.8-106.1 Enseignants — contrôle du 24/12/2026
+• 243 tests centraux réussis ; le test vidéo 244, initialement ignoré sur garde explicite, a été lancé séparément avec succès.
+• RPM Fedora, DEB, script universel : 201 fichiers chacun comparés aux sources ; 11 shebangs RPM normalisés, tous les autres octets identiques. Intégrité RPM vérifiée. Aucun de ces paquets n'a été installé sur le PC de l'auteur.
+• Recherche ciblée de chemins identifiants et secrets dans les fichiers de la livraison et archive Grammalecte : aucun motif recherché détecté.
+• Correcteur GPL : code amont et adaptateurs disponibles dans les paquets, notices incluses. Décodeur Apache : licence incluse.
+• Auxiliaire binaire Proofbird/Python non inclus ; correcteur standard conservé et comportement d'installation sans archive vérifié. Ancien téléchargement non épinglé de LanguageTool refusé et testé.
+• Serveur HTTP local : écoute 127.0.0.1 uniquement, contrôles de session/CSRF, filtrage d'origine et gestion des URL examinés au code ; protections déjà couvertes par l'audit 106. Les outils de scan exhaustif de dépendances ne sont pas disponibles localement.
+• Installations Windows et autres distributions Linux non testées sur machines réelles ; pas de signature éditeur indépendante ; aucune certification de sécurité absolue.
+• Les conditions sans revente concernent uniquement les éléments originaux dont l’auteur affirme détenir les droits. Elles ne révoquent pas des droits MIT déjà accordés, ni aucune licence tierce. L’auteur a confirmé démo uniquement et droits sur son code original ; avis juridique indépendant non obtenu.
+
+Ne jamais publier le ZIP historique Public ni la version Perso.
