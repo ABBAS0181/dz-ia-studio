@@ -1,3 +1,3 @@
-DZ IA Studio 9.10.8-108.1
-Base 107.1 : 250 tests réussis ; code backend identique par SHA-256. Nouveau correctif UI 108.1 évalué par contrôle logarithmique et recette native filmée. Recette native : vue intégrale 10 min 05, curseur logarithmique, zoom +/−, ajustement automatique à 409 px de largeur, repère de fin, révision projet inchangée. Correctif du chutier conservé. Paquets Linux vérifiés. Windows non testé.
+DZ IA Studio 9.10.8-110.1
+Base 107.1 : 250 tests réussis ; backend identique par SHA-256 aux versions 108.1 et 109.1. Nouveau correctif UI : plan audio testé, lecture réelle avant/après détachement mesurée sur sortie PipeWire isolée, sans double son, mute et audio seul vérifiés dans trois éditions. Curseur jaune vérifié par mesure de pixels sur clip sélectionné. Effets avancés au rendu, zoom intégral et retrait du chutier conservés. Tests complets antérieurs réutilisés ; nouveaux contrôles ciblés, pas un nouveau full run. Calques 110 : sélection directe et liste, déplacement/coins, ordre devant/derrière et taille via menu timeline, annulation, fichiers sources intacts. Paquets Linux vérifiés. Windows non testé.
 Pensé et créé par Abba Tou.
