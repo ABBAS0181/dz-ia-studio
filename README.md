@@ -4,7 +4,7 @@
 
 Je mets gratuitement DZ IA Studio à la disposition de mes collègues enseignants algériens, avec un objectif pédagogique et sans démarche commerciale.
 
-### [Télécharger DZ IA Studio 9.10.8-107.1 (bêta Linux)](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-107.1)
+### [Télécharger DZ IA Studio 9.10.8-108.1 (bêta Linux)](https://github.com/ABBAS0181/dz-ia-studio/releases/tag/9.10.8-108.1)
 
 | Votre système | Fichier |
 |---|---|
@@ -23,7 +23,7 @@ Consultez les notes de la préversion avant d'installer et vérifiez les emprein
 Les contenus générés par IA doivent être vérifiés par l'enseignant. Ne partagez pas de données personnelles d'élèves sans autorisations.
 
 ## Conditions et licences
-L'édition est gratuite : la revente des éléments originaux d'Abba Tou n'est pas autorisée sans accord écrit. Voir [LICENSE](LICENSE). Les composants tiers conservent leurs licences. L'archive **SOURCES-TIERCES-107.1.zip** contient les sources et notices GPL/Apache correspondantes et est disponible dans la préversion. Ce dépôt officiel est réservé à la diffusion ; il ne contient pas le dépôt privé de développement. Les installateurs Python contiennent du code consultable.
+L'édition est gratuite : la revente des éléments originaux d'Abba Tou n'est pas autorisée sans accord écrit. Voir [LICENSE](LICENSE). Les composants tiers conservent leurs licences. L'archive **SOURCES-TIERCES-108.1.zip** contient les sources et notices GPL/Apache correspondantes et est disponible dans la préversion. Ce dépôt officiel est réservé à la diffusion ; il ne contient pas le dépôt privé de développement. Les installateurs Python contiennent du code consultable.
 
 Pour améliorer l'application, je vous invite à signaler vos difficultés et suggestions dans les Issues, sans publier des informations sensibles. En cas de vulnérabilité, utilisez le signalement privé dans l'onglet Security lorsqu'il est disponible.
 
