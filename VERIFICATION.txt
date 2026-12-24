@@ -1,3 +1,7 @@
-DZ IA Studio 9.10.8-117.1
-Laboratoire montage : 37 formats et variantes réellement encodés et décodés, QHD/4K/8K (séquences courtes 0,213 s), export audio PCM flottant indépendant de la résolution, cache audio borné et tampon WebAudio partagé pour les médias compatibles, correction des réponses HTTP doublées, reprise transitoire, curseur jaune glissable ; corrections de timeline, restauration et annulation. 2017 contrôles déterministes ciblés réussis, 4/7 simulations extrêmes réussies (reprise après arrêt et archivage restent incomplets). Suite montage ciblée et recettes natives filmées, base 107.1 ancienne campagne intégrale 250 tests, pas nouveau full run produit entier. Linux bêta ; Windows non testé ; montage long 8K non validé. ProRes/FFV1 issus du master vidéo H264, pas une conservation native sans perte.
+DZ IA Studio 9.10.8-119.1 — Édition Enseignants
 Pensé et créé par Abba Tou.
+Mise à jour : atelier 03 (stylo libre, motifs hors ligne, tracé d'image, IA vectorielle, pictogrammes pédagogiques, historique et exports).
+Socle 117.1 montage conservé. Parité des onze fichiers fonctionnels modifiés avec la version Public 119 vérifiée. Les recettes 119 Perso/Public incluent 86 tests ciblés (12 suites JS), 28 groupes natifs filmés, deux générations Qwen réelles, exports PNG, PDF et MP4 réellement produits. Les tests de génération d'images Cloud n'ont pas été validés et les portraits détaillés locaux peuvent être trop lents sur CPU. Windows et autres distributions non certifiés ; version bêta Linux, aucune garantie d'absence de bogues.
+Aucun modèle génératif ni profil utilisateur inclus. Sources tierces et licences maintenues. RPM/DEB/universel contrôlés par SHA-256 (intégrité, pas signature indépendante).
+
+Recette Enseignants propre à 119.1 : 19 tests ciblés et 14 groupes de vérifications natives filmées ; PNG/PDF/MP4 réellement obtenus dans cette édition.
