@@ -1,6 +1,6 @@
 # 🇩🇿 DZ IA Studio · Édition Enseignants
 
-**Pensé par Abba Tou, enseignant de FLE**
+**Pensé par Abba Tou. Destiné aux enseignants de FLE.**
 
 Je mets gratuitement DZ IA Studio à la disposition de mes collègues enseignants algériens, avec un objectif pédagogique et sans démarche commerciale.
 
