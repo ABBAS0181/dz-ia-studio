@@ -6,7 +6,7 @@ Je mets gratuitement DZ IA Studio à la disposition de mes collègues enseignant
 
 ### [Télécharger la dernière version de DZ IA Studio (Linux)](https://github.com/ABBAS0181/dz-ia-studio/releases/latest)
 
-**Version recommandée : 9.10.9.1 — Public ou Enseignants.** Correctif du budget mémoire Linux et de la transition Chat ↔ Word ; voir les notes de version et les SHA-256 de la même publication.
+**Version recommandée : 9.10.9.3 — Public ou Enseignants.** Menu des modèles simplifié, diagnostics mémoire et température précisés, correctifs du budget mémoire Linux et de la transition Chat ↔ Word conservés ; voir les notes de version et les SHA-256 de la même publication.
 
 ## Installation selon votre distribution
 
@@ -24,14 +24,14 @@ Je mets gratuitement DZ IA Studio à la disposition de mes collègues enseignant
 
 ### 1. Télécharger et vérifier le bon fichier
 
-Sur la [page officielle de la dernière version](https://github.com/ABBAS0181/dz-ia-studio/releases/latest), téléchargez **SHA256SUMS.txt** et le fichier correspondant à votre système dans le même dossier. Les exemples ci-dessous correspondent à l’édition Enseignants 9.10.9.1. Remplacez le nom de fichier par celui de l’édition et de la version réellement téléchargées ; utilisez toujours SHA256SUMS.txt de cette même publication. Ouvrez un terminal dans le dossier de téléchargement. On peut également télécharger avec `curl -fL -O` suivi de l'URL exacte de l'asset dans GitHub.
+Sur la [page officielle de la dernière version](https://github.com/ABBAS0181/dz-ia-studio/releases/latest), téléchargez **SHA256SUMS.txt** et le fichier correspondant à votre système dans le même dossier. Les exemples ci-dessous correspondent à l’édition Enseignants 9.10.9.3. Remplacez le nom de fichier par celui de l’édition et de la version réellement téléchargées ; utilisez toujours SHA256SUMS.txt de cette même publication. Ouvrez un terminal dans le dossier de téléchargement. On peut également télécharger avec `curl -fL -O` suivi de l'URL exacte de l'asset dans GitHub.
 
 Les SHA-256 vérifient l'intégrité du téléchargement, pas une signature indépendante de l'auteur. Les paquets ne sont pas signés par une distribution. Ne désactivez pas le contrôle des signatures de votre gestionnaire de paquets ; n'installez pas si vous ne faites pas confiance à l'origine.
 
 ### 2. Fedora 45 (RPM)
 
 ```bash
-f=dz-ia-studio-9.10.9.1-1.enseignants.fc45.noarch.rpm
+f=dz-ia-studio-9.10.9.3-1.enseignants.fc45.noarch.rpm
 awk -v f="$f" '$2 == f' SHA256SUMS.txt | sha256sum -c - && sudo dnf install "./$f"
 ```
 
@@ -40,7 +40,7 @@ Lancez ensuite `dz-ia-studio` ou l'application dans le menu. Les dépendances du
 ### 3. Debian, Ubuntu, Linux Mint, Zorin OS, Pop!_OS (DEB)
 
 ```bash
-f=dz-ia-studio_9.10.9.1-1.enseignants_all.deb
+f=dz-ia-studio_9.10.9.3-1.enseignants_all.deb
 awk -v f="$f" '$2 == f' SHA256SUMS.txt | sha256sum -c - && sudo apt install "./$f"
 ```
 
@@ -79,7 +79,7 @@ Le RPM Fedora n'est pas garanti compatible avec ces distributions. Utilisez la p
 Pour les distributions citées ci-dessus, ou une autre distribution Linux compatible équipée de Python ≥ 3.10, Bash, curl, tar, gzip, coreutils, d'un navigateur ou de GTK/WebKitGTK et des outils nécessaires aux ateliers :
 
 ```bash
-f=DZ-IA-Studio-9.10.9.1-enseignants.sh
+f=DZ-IA-Studio-9.10.9.3-enseignants.sh
 awk -v f="$f" '$2 == f' SHA256SUMS.txt | sha256sum -c - && bash "$f" --check && bash "$f" --user --no-launch
 ```
 
@@ -94,6 +94,10 @@ Pas besoin de `sudo` pour cette méthode. Les paquets d'interface, de correction
 Sources techniques : [gestionnaire Pacman](https://wiki.archlinux.org/title/Pacman), [WebKitGTK Arch](https://archlinux.org/packages/extra/x86_64/webkitgtk-6.0/), [Python GObject Arch](https://archlinux.org/packages/extra/x86_64/python-gobject/), [installation Zypper](https://documentation.suse.com/smart/systems-management/html/reference-zypper-install/index.html), [précautions Ubuntu sur les DEB externes](https://documentation.ubuntu.com/security/common-mistakes/deb-download-untrusted/).
 
 **Bêta Linux :** vérifiez toujours les résultats de l'IA. Les services Cloud peuvent nécessiter un compte et être payants.
+
+## Correctif 9.10.9.3
+
+Menu des modèles locaux allégé, commandes moteur centralisées et diagnostics NemoChonk précisés. 95 tests ciblés et 17 contrôles WebKit natifs du menu moteur réussis ; neuf installateurs extraits et contrôlés. Les profils matériels privés ne sont pas distribués.
 
 ## Correctif 9.10.9.1
 
